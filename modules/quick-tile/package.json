@@ -1,0 +1,8 @@
+{
+  "name": "quick-tile",
+  "version": "0.1.0",
+  "description": "Quick Settings tile for Tracker",
+  "main": "index.ts",
+  "license": "MIT",
+  "private": true
+}
