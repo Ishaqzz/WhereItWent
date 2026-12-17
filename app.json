@@ -53,6 +53,12 @@
         }
       ],
       "./modules/quick-tile/app.plugin.js",
+      [
+        "./plugins/withFirebaseBom.js",
+        {
+          "bom": "34.19.0"
+        }
+      ],
       "@react-native-firebase/app",
       "@react-native-firebase/auth",
       "react-native-nitro-google-signin"
