@@ -14,7 +14,7 @@ export default function HomeScreen() {
         { paddingTop: insets.top + 32, paddingBottom: insets.bottom + 24 },
       ]}
     >
-      <Text style={styles.title}>Tracker</Text>
+      <Text style={styles.title}>WhereItWent</Text>
       <Text style={styles.subtitle}>Phase 1 · setup &amp; voice test</Text>
 
       <Link href="/voice" asChild>
@@ -26,7 +26,7 @@ export default function HomeScreen() {
       </Link>
 
       <Text style={styles.hint}>
-        Add the tile: swipe down twice → edit (pencil) → drag &quot;Tracker&quot;
+        Add the tile: swipe down twice → edit (pencil) → drag &quot;WhereItWent&quot;
         into the quick settings tiles.
       </Text>
     </View>

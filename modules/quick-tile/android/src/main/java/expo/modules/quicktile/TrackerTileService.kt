@@ -7,7 +7,7 @@ import android.os.Build
 import android.service.quicksettings.TileService
 
 /**
- * Quick Settings tile that opens the Tracker app and asks for a fresh
+ * Quick Settings tile that opens WhereItWent and asks for a fresh
  * mic session (tracker://add?mic=1).
  *
  * Declared in the app manifest by this module's config plugin

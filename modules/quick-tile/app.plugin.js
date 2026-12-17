@@ -4,7 +4,7 @@ const { withAndroidManifest } = require('expo/config-plugins');
 const SERVICE_NAME = 'expo.modules.quicktile.TrackerTileService';
 
 /**
- * Declares the Tracker Quick Settings tile in the app's AndroidManifest:
+ * Declares the WhereItWent Quick Settings tile in the app's AndroidManifest:
  *
  * <service
  *   android:name="expo.modules.quicktile.TrackerTileService"
@@ -37,7 +37,7 @@ const withQuickTile = (config) =>
     application.service.push({
       $: {
         'android:name': SERVICE_NAME,
-        'android:label': 'Tracker',
+        'android:label': 'WhereItWent',
         'android:icon': '@mipmap/ic_launcher',
         'android:permission': 'android.permission.BIND_QUICK_SETTINGS_TILE',
         'android:exported': 'true',

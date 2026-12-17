@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "Tracker",
-    "slug": "tracker",
+    "name": "WhereItWent",
+    "slug": "whereitwent",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -14,7 +14,7 @@
       "icon": "./assets/expo.icon"
     },
     "android": {
-      "package": "com.ishaq.tracker",
+      "package": "com.ishaq.whereitwent",
       "googleServicesFile": "./google-services.json",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",

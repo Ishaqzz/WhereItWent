@@ -67,7 +67,7 @@ export default function SignInScreen() {
         { paddingTop: insets.top + 32, paddingBottom: insets.bottom + 32 },
       ]}
     >
-      <Text style={styles.title}>Tracker</Text>
+      <Text style={styles.title}>WhereItWent</Text>
       <Text style={styles.subtitle}>Sign in once to keep your entries safe.</Text>
 
       <Pressable
