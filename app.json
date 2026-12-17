@@ -7,6 +7,7 @@
     "icon": "./assets/images/icon.png",
     "scheme": "tracker",
     "userInterfaceStyle": "automatic",
+    "platforms": ["ios", "android"],
     "runtimeVersion": {
       "policy": "fingerprint"
     },
@@ -29,10 +30,6 @@
       "permissions": [
         "android.permission.RECORD_AUDIO"
       ]
-    },
-    "web": {
-      "output": "server",
-      "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
       "expo-router",
@@ -67,11 +64,6 @@
       "reactCompiler": true
     },
     "extra": {
-      "router": {
-        "asyncRoutes": {
-          "web": true
-        }
-      },
       "eas": {
         "projectId": "a5c8fdb1-de7a-450e-baa9-d4a162389eb2"
       }

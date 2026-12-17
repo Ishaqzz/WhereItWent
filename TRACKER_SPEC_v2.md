@@ -124,3 +124,63 @@ Database change (overrides the spec)
   wait for the server before closing the Confirm sheet.
 - Tile to mic must work with no internet after the first sign-in.
 - Phase 1 includes Firebase setup and Google sign-in.
+
+## 11. Current workflow & state (updated 2026-12-17)
+This section records decisions and progress. It overrides earlier sections
+where they conflict.
+
+### Identity & accounts
+- App name: WhereItWent. Android package: com.ishaq.whereitwent.
+- Deep link scheme stays tracker (tracker://add?mic=1) per section 7.
+- Expo account: ishaqzz. EAS project: @ishaqzz/whereitwent
+  (projectId a5c8fdb1-de7a-450e-baa9-d4a162389eb2).
+- Firebase project: whereitwent-16319.
+- Git: https://github.com/Ishaqzz/WhereItWent.git, branch main.
+  Commit after each phase; never commit keys, keystores or
+  google-services.json.
+
+### Build & secrets
+- google-services.json is gitignored. It is given to EAS Build as the
+  secret file env var GOOGLE_SERVICES_JSON (eas env:set --type file,
+  environments preview + development). app.config.js overrides
+  android.googleServicesFile with it, falling back to the local file.
+- Firebase Android BoM is pinned to 34.19.0 by plugins/withFirebaseBom.js.
+  Reason: RNFB v27 defaults to BoM 35.x whose firebase-auth 25 is Kotlin 2.4
+  metadata; Expo SDK 58 builds with Kotlin 2.2 (RNFB issue #9418).
+  Remove the pin once the Expo SDK uses Kotlin >= 2.4.
+- eas-cli must NOT be a devDependency (its old @expo peers break
+  npm ci lockfile sync on EAS). Always run it as npx eas-cli@latest.
+- eas.json profiles: development (dev client), preview (APK, channel
+  preview), production. runtimeVersion policy fingerprint.
+
+### Tiles & permissions
+- Android has no public API to add a Quick Settings tile programmatically
+  (the spec's "requestAddTileService" does not exist). The user adds the
+  tile manually: swipe down twice, edit, drag WhereItWent. The Settings
+  screen explains this instead of a request button.
+- Test installs use adb install -g, which pre-grants runtime permissions,
+  so no mic prompt appears. That is expected, not a bug.
+
+### Testing workflow
+- UI iteration loop: one development build installed on the phone, then
+  npx expo start serves JS over Metro and every UI change hot-reloads.
+  Native changes (tile, Firebase, sign-in) are already in that build.
+- Preview APK builds are for standalone phone tests and OTA (eas update).
+- No emulator is used; the test device is the POCO M4 Pro over USB.
+
+### Scope override (2026-12-17)
+- One build pass delivers the full functional UI (Phase 2 + 3: Firestore
+  data layer, parser + Jest tests, Home, Confirm sheet, History, Settings)
+  together with the Phase 5 liquid-glass design (section 8), then features
+  are tested one by one on the phone.
+
+### Progress
+- Phase 1 code complete; preview APK built, installed and verified on the
+  phone: Google sign-in works and persists, tile opens the mic screen,
+  speech recognition runs (en-IN), no crashes.
+- Known issue fixed in the UI rewrite: the Home "Voice test" button did not
+  render (Link asChild pattern); the new Home uses router.push instead.
+- SHA-1 fingerprints registered in Firebase: debug keystore (9F:2B:D3:...:4C:49).
+  EAS keystore SHA-1 must be confirmed added (sign-in succeeded on the
+  EAS-signed APK, so it is likely present).
+- Jest tooling installed: jest-expo + jest (devDependencies).

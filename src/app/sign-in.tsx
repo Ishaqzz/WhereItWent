@@ -12,13 +12,15 @@ import {
   isSuccessResponse,
 } from 'react-native-nitro-google-signin';
 
-import { colors } from '@/constants/theme';
+import { GlassSurface } from '@/components/glass';
+import { useTheme } from '@/hooks/use-theme';
 
 // Configure once per app launch. `autoDetect` reads the web client id from
 // google-services.json (native `default_web_client_id`).
 GoogleOneTapSignIn.configure({ webClientId: 'autoDetect' });
 
 export default function SignInScreen() {
+  const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -67,24 +69,31 @@ export default function SignInScreen() {
         { paddingTop: insets.top + 32, paddingBottom: insets.bottom + 32 },
       ]}
     >
-      <Text style={styles.title}>WhereItWent</Text>
-      <Text style={styles.subtitle}>Sign in once to keep your entries safe.</Text>
-
-      <Pressable
-        style={({ pressed }) => [
-          styles.button,
-          pressed && styles.buttonPressed,
-          busy && styles.buttonDisabled,
-        ]}
-        disabled={busy}
-        onPress={onGooglePress}
-      >
-        <Text style={styles.buttonText}>
-          {busy ? 'Signing in…' : 'Sign in with Google'}
+      <GlassSurface style={styles.card}>
+        <Text style={[styles.title, { color: colors.text }]}>WhereItWent</Text>
+        <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
+          Sign in once to keep your entries safe.
         </Text>
-      </Pressable>
 
-      {error ? <Text style={styles.error}>{error}</Text> : null}
+        <Pressable
+          style={({ pressed }) => [
+            styles.button,
+            { backgroundColor: colors.accent },
+            pressed && styles.buttonPressed,
+            busy && styles.buttonDisabled,
+          ]}
+          disabled={busy}
+          onPress={onGooglePress}
+        >
+          <Text style={[styles.buttonText, { color: colors.accentText }]}>
+            {busy ? 'Signing in…' : 'Sign in with Google'}
+          </Text>
+        </Pressable>
+
+        {error ? (
+          <Text style={[styles.error, { color: colors.danger }]}>{error}</Text>
+        ) : null}
+      </GlassSurface>
     </View>
   );
 }
@@ -92,27 +101,29 @@ export default function SignInScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.background,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 24,
-    gap: 20,
+  },
+  card: {
+    width: '100%',
+    padding: 28,
+    alignItems: 'center',
+    gap: 16,
   },
   title: {
-    color: colors.text,
-    fontSize: 40,
+    fontSize: 36,
     fontWeight: '800',
   },
   subtitle: {
-    color: colors.textSecondary,
     fontSize: 15,
     textAlign: 'center',
   },
   button: {
-    backgroundColor: colors.accent,
     borderRadius: 999,
     paddingHorizontal: 32,
     paddingVertical: 14,
+    marginTop: 8,
   },
   buttonPressed: {
     opacity: 0.8,
@@ -121,12 +132,10 @@ const styles = StyleSheet.create({
     opacity: 0.5,
   },
   buttonText: {
-    color: colors.background,
     fontSize: 16,
     fontWeight: '700',
   },
   error: {
-    color: colors.danger,
     fontSize: 14,
     textAlign: 'center',
   },

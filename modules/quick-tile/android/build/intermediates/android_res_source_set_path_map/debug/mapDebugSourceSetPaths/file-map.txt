@@ -1,0 +1,9 @@
+expo.modules.quicktile.quick-tile-pngs-0 D:\projects\Tracker\modules\quick-tile\android\build\generated\res\pngs\debug
+expo.modules.quicktile.quick-tile-updated_navigation_xml-1 D:\projects\Tracker\modules\quick-tile\android\build\generated\updated_navigation_xml\debug
+expo.modules.quicktile.quick-tile-mergeDebugResources-2 D:\projects\Tracker\modules\quick-tile\android\build\intermediates\incremental\debug\mergeDebugResources\merged.dir
+expo.modules.quicktile.quick-tile-mergeDebugResources-3 D:\projects\Tracker\modules\quick-tile\android\build\intermediates\incremental\debug\mergeDebugResources\stripped.dir
+expo.modules.quicktile.quick-tile-debug-4 D:\projects\Tracker\modules\quick-tile\android\build\intermediates\merged_res\debug\mergeDebugResources
+expo.modules.quicktile.quick-tile-debug-5 D:\projects\Tracker\modules\quick-tile\android\build\intermediates\packaged_res\debug\packageDebugResources
+expo.modules.quicktile.quick-tile-debug-6 D:\projects\Tracker\modules\quick-tile\android\src\debug\res
+expo.modules.quicktile.quick-tile-main-7 D:\projects\Tracker\modules\quick-tile\android\src\main\res
+gradleHome-0 C:\Users\ishaq\.gradle
