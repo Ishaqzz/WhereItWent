@@ -30,8 +30,16 @@ yarn-error.*
 .DS_Store
 *.pem
 
-# local env files
-.env*.local
+# local env files / secrets
+.env
+.env.*
+!.env.example
+
+# Firebase / Google service credentials
+google-services.json
+GoogleService-Info.plist
+play-store-credentials.json
+service-account*.json
 
 # typescript
 *.tsbuildinfo
